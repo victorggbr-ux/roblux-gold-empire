@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Roblux Gamer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+body {
+  margin:0;
+  font-family:'Orbitron',sans-serif;
+  color:white;
+  background:black;
+  overflow-x:hidden;
+}
+
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+header {
+  text-align:center;
+  padding:20px;
+  font-size:32px;
+  color:#00ffcc;
+  text-shadow:0 0 15px #00ffcc;
+}
+
+/* ROBUX ANIMADO */
+#robuxCanto {
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:linear-gradient(45deg,gold,orange);
+  color:black;
+  padding:10px 20px;
+  border-radius:20px;
+  font-weight:bold;
+  box-shadow:0 0 20px gold;
+  display:none;
+  z-index:9999;
+  animation: surgir 1s ease-out forwards, brilho 2s infinite alternate;
+}
+
+@keyframes surgir {
+  0% { opacity:0; transform:translateY(-50px) scale(0.3); }
+  100% { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes brilho {
+  from { box-shadow:0 0 10px gold; }
+  to { box-shadow:0 0 30px yellow; }
+}
+
+#layout {
+  display:flex;
+  max-width:1200px;
+  margin:auto;
+}
+
+#colunaPromo {
+  width:300px;
+  padding:20px;
+  position:relative;
+}
+
+#colunaConteudo {
+  flex:1;
+  padding:20px;
+}
+
+h2 {
+  color:#00ff99;
+  text-shadow:0 0 10px #00ff99;
+  text-align:center;
+}
+
+.box {
+  background:#111;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 0 20px #00ff99;
+  margin-bottom:20px;
+}
+
+button {
+  background:#00ff99;
+  border:none;
+  padding:12px 25px;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 0 15px #00ff99;
+  width:90%;
+}
+
+input {
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  width:90%;
+  margin:5px;
+}
+
+footer {
+  text-align:center;
+  padding:10px;
+  box-shadow:0 0 15px #00ff99;
+}
+
+/* VIP */
+#vipSection {
+  background: linear-gradient(45deg, #222, #111);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 20px gold;
+}
+
+#vipSelo {
+  margin-top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: gold;
+  text-shadow: 0 0 10px gold;
+  display:none;
+}
+
+/* BLOQUEIO PROMO */
+#bloqueioPromo {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#bloqueioBox {
+  background:#111;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 0 20px gold;
+  text-align:center;
+}
+
+#comprarBox {
+  display:none;
+  margin-top:10px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px){
+  #layout{
+    flex-direction:column;
+  }
+  #colunaPromo{
+    width:100%;
+  }
+  header{
+    font-size:24px;
+  }
+  img{
+    max-width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="robuxCanto">💎 700 ROBUX</div>
+
+<header>🎮 ROBLUX GAMER</header>
+
+<div id="layout">
+
+<div id="colunaPromo">
+  <section class="box" id="promoBox">
+    <h2>🔥 Promoção</h2>
+    <img src="700.webp" width="260">
+    <p style="color:gold;font-size:18px;text-shadow:0 0 10px gold;">
+      700 robux por 60% de desconto!!<br>
+      pague 23,90 por 700!!
+    </p>
+  </section>
+
+  <div id="bloqueioPromo">
+    <div id="bloqueioBox">
+      <h3>🔒 Promoção bloqueada</h3>
+      <p>Digite código para liberar:</p>
+      <input id="inputCodigo" placeholder="Código de liberação">
+      <button onclick="verificarCodigo()">Liberar</button>
+      <p id="msgBloqueio"></p>
+
+      <div id="comprarBox">
+        <hr>
+        <p>Digite código para comprar:</p>
+        <input id="inputCompra" placeholder="Código de compra">
+        <button onclick="comprarPromo()">Comprar</button>
+        <p id="msgCompra"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="colunaConteudo">
+
+<section class="box" id="vipSection">
+  <h2>👑 VIP</h2>
+  <center>
+    <p id="vipMsg">Digite a chave VIP:</p>
+    <input id="vipKey" placeholder="Digite a chave VIP">
+    <button onclick="verificarChave()">Ativar VIP</button>
+    <div id="vipSelo">✨ VIP ✨</div>
+  </center>
+</section>
+
+<section class="box">
+<h2>💰 Pix</h2>
+<center>
+<p>Chave Pix:</p>
+<p id="pix">51981033394</p>
+<button onclick="copiarPix()">Copiar Pix</button>
+<p id="msg"></p>
+</center>
+</section>
+
+<section class="box">
+<h2>📈 Contador</h2>
+<center>
+<p>Total: R$ <span id="total">0</span></p>
+<button onclick="doar()">Simular</button>
+</center>
+</section>
+
+</div>
+</div>
+
+<footer>© 2026 - Roblux Gamer</footer>
+
+<script>
+const chaveVIP="XXXFFI1";
+const codigosLiberacao=["FREE123","ROBLOX700"];
+const codigoCompra="COMPRAR700";
+
+function verificarCodigo(){
+  let v=document.getElementById("inputCodigo").value;
+  if(v===chaveVIP || codigosLiberacao.includes(v)){
+    document.getElementById("msgBloqueio").innerText="Promoção liberada!";
+    document.getElementById("comprarBox").style.display="block";
+  } else document.getElementById("msgBloqueio").innerText="Código inválido!";
+}
+
+function comprarPromo(){
+  let c=document.getElementById("inputCompra").value;
+  if(c===codigoCompra){
+    document.getElementById("bloqueioPromo").style.display="none";
+    document.getElementById("robuxCanto").style.display="block";
+    alert("Promoção comprada!");
+  } else document.getElementById("msgCompra").innerText="Código inválido!";
+}
+
+function verificarChave(){
+  let v=document.getElementById("vipKey").value;
+  if(v===chaveVIP){
+    document.getElementById("vipMsg").innerHTML="🎉 VIP ATIVADO!";
+    document.getElementById("vipSelo").style.display="block";
+  } else alert("Chave inválida!");
+}
+
+function copiarPix(){
+  navigator.clipboard.writeText(document.getElementById("pix").innerText);
+  document.getElementById("msg").innerText="Pix copiado";
+}
+
+let total=0;
+function doar(){
+  total+=5;
+  document.getElementById("total").innerText=total;
+}
+
+/* partículas */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<60;i++){
+  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:2,dx:1,dy:1});
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00ff99";
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width)p.dx*=-1;
+    if(p.y<0||p.y>canvas.height)p.dy*=-1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
